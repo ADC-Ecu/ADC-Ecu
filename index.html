@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LA ADC | Movimiento Juvenil</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&family=Quicksand:wght@700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        * { font-style: normal !important; }
+        body { font-family: 'Inter', sans-serif; background-color: #ffffff; scroll-behavior: smooth; overflow-x: hidden; }
+        .font-rounded { font-family: 'Quicksand', sans-serif; font-weight: 700; }
+        
+        .eje-card {
+            border-radius: 40px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid transparent;
+        }
+        .eje-card:hover { transform: translateY(-10px) scale(1.03); }
+
+        .keyword {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 14px;
+            font-size: 0.7rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin: 3px;
+        }
+
+        .btn-dynamic {
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .btn-dynamic:hover { transform: scale(1.1); box-shadow: 0 15px 30px rgba(59, 130, 246, 0.3); }
+    </style>
+</head>
+<body class="antialiased text-slate-800">
+
+    <nav class="fixed top-0 w-full z-50 bg-white/90 backdrop-blur-md px-6 py-4 border-b border-slate-100">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <img src="logoadc.png" alt="Logo ADC" class="h-10">
+                <span class="font-rounded text-2xl tracking-tighter text-blue-600 uppercase">LA ADC</span>
+            </div>
+            <button onclick="lanzarAccion()" class="btn-dynamic bg-blue-600 text-white px-8 py-2.5 rounded-full text-xs font-black uppercase tracking-widest">Voluntariado</button>
+        </div>
+    </nav>
+
+    <header class="bg-slate-950 text-white pt-48 pb-32 px-6 text-center overflow-hidden">
+        <div class="max-w-5xl mx-auto" data-aos="zoom-out" data-aos-duration="1000">
+            <h1 class="font-rounded text-7xl md:text-9xl leading-none mb-4 uppercase tracking-tighter">
+                LA <span class="text-emerald-400">ADC</span>
+            </h1>
+            <p class="text-2xl md:text-4xl font-800 text-blue-400 uppercase tracking-widest mb-14">
+                Movimiento Juvenil
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-6">
+                <button onclick="lanzarAccion()" class="btn-dynamic bg-white text-slate-900 px-12 py-4 rounded-2xl font-900 text-lg shadow-2xl">ACTÍVATE AHORA</button>
+                <a href="https://www.instagram.com/la_adc_machala" target="_blank" class="px-12 py-4 rounded-2xl font-900 text-lg border-2 border-slate-700 hover:bg-slate-800 transition">INSTAGRAM</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="py-24 px-6 bg-white overflow-hidden">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="font-rounded text-4xl text-center mb-16 uppercase tracking-tighter italic text-slate-900" data-aos="fade-up">Ejes de Acción</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6">
+                
+                <div class="eje-card bg-blue-50 border-blue-100" data-aos="fade-up" data-aos-delay="100">
+                    <i class="fa-solid fa-city text-blue-600 text-3xl mb-4"></i>
+                    <h3 class="font-900 text-base uppercase mb-4">Hábitat</h3>
+                    <div class="flex flex-wrap justify-center">
+                        <span class="keyword bg-blue-600 text-white">Suelo</span>
+                        <span class="keyword bg-blue-200 text-blue-700">Espacio Público</span>
+                    </div>
+                </div>
+
+                <div class="eje-card bg-emerald-50 border-emerald-100" data-aos="fade-up" data-aos-delay="200">
+                    <i class="fa-solid fa-gavel text-emerald-600 text-3xl mb-4"></i>
+                    <h3 class="font-900 text-base uppercase mb-4">Incidencia</h3>
+                    <div class="flex flex-wrap justify-center">
+                        <span class="keyword bg-emerald-600 text-white">Políticas</span>
+                        <span class="keyword bg-emerald-200 text-emerald-700">Ordenanzas</span>
+                    </div>
+                </div>
+
+                <div class="eje-card bg-rose-50 border-rose-100" data-aos="fade-up" data-aos-delay="300">
+                    <i class="fa-solid fa-magnifying-glass-dollar text-rose-600 text-3xl mb-4"></i>
+                    <h3 class="font-900 text-base uppercase mb-4">Fiscalización</h3>
+                    <div class="flex flex-wrap justify-center">
+                        <span class="keyword bg-rose-600 text-white">Gasto</span>
+                        <span class="keyword bg-rose-200 text-rose-700">Control</span>
+                    </div>
+                </div>
+
+                <div class="eje-card bg-amber-50 border-amber-100" data-aos="fade-up" data-aos-delay="400">
+                    <i class="fa-solid fa-book-open text-amber-600 text-3xl mb-4"></i>
+                    <h3 class="font-900 text-base uppercase mb-4">Investigación</h3>
+                    <div class="flex flex-wrap justify-center">
+                        <span class="keyword bg-amber-600 text-white">Datos</span>
+                        <span class="keyword bg-amber-200 text-amber-700">Realidad</span>
+                    </div>
+                </div>
+
+                <div class="eje-card bg-indigo-50 border-indigo-100" data-aos="fade-up" data-aos-delay="500">
+                    <i class="fa-solid fa-users-rays text-indigo-600 text-3xl mb-4"></i>
+                    <h3 class="font-900 text-base uppercase mb-4">Crecimiento</h3>
+                    <div class="flex flex-wrap justify-center">
+                        <span class="keyword bg-indigo-600 text-white">Liderazgo</span>
+                        <span class="keyword bg-indigo-200 text-indigo-700">Jóvenes</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-slate-50 px-6 overflow-hidden">
+        <div class="max-w-5xl mx-auto">
+            
+            <div class="mb-24 text-center">
+                <h2 class="font-rounded text-4xl mb-12 uppercase tracking-tighter text-emerald-600" data-aos="fade-right">En Ejecución</h2>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="bg-white p-6 rounded-[30px] shadow-sm font-bold text-lg border-l-8 border-emerald-500" data-aos="flip-left">Ordenanza vial con Movidana</div>
+                    <div class="bg-white p-6 rounded-[30px] shadow-sm font-bold text-lg border-l-8 border-emerald-500" data-aos="flip-left" data-aos-delay="100">Proyecto Zonas J junto a Movidana</div>
+                    <div class="bg-white p-6 rounded-[30px] shadow-sm font-bold text-lg border-l-8 border-emerald-500" data-aos="flip-left" data-aos-delay="200">Rehabilitación Samay</div>
+                    <div class="bg-white p-6 rounded-[30px] shadow-sm font-bold text-lg border-l-8 border-emerald-500" data-aos="flip-left" data-aos-delay="300">Club de seguridad vial</div>
+                </div>
+            </div>
+
+            <div class="text-center">
+                <h2 class="font-rounded text-4xl mb-12 uppercase tracking-tighter text-blue-600" data-aos="fade-left">Próximamente</h2>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="bg-white p-6 rounded-[30px] shadow-sm font-bold text-lg border-l-8 border-blue-500" data-aos="fade-up">Guía Rebelde 2026</div>
+                    <div class="bg-white p-6 rounded-[30px] shadow-sm font-bold text-lg border-l-8 border-blue-500" data-aos="fade-up" data-aos-delay="100">Podcast "Lo que la calle nos enseña"</div>
+                    <div class="bg-white p-6 rounded-[30px] shadow-sm font-bold text-lg border-l-8 border-blue-500" data-aos="fade-up" data-aos-delay="200">"Pilas con el billete" (Socialización)</div>
+                    <div class="bg-white p-6 rounded-[30px] shadow-sm font-bold text-lg border-l-8 border-blue-500" data-aos="fade-up" data-aos-delay="300">Observatorio Machala</div>
+                    <div class="bg-white p-10 rounded-[30px] shadow-xl font-black text-2xl border-2 border-blue-600 bg-blue-50 md:col-span-2 uppercase tracking-tighter" data-aos="zoom-in">
+                        Campaña Digital y Casa Abierta 2026
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="py-24 text-center border-t border-slate-100 bg-white" data-aos="fade-up">
+        <img src="logoadc.png" alt="Logo ADC" class="h-16 mx-auto mb-10">
+        <p class="font-rounded text-5xl md:text-6xl text-blue-600 uppercase mb-12 tracking-widest opacity-20">LA ADC</p>
+        <p class="text-xl md:text-3xl font-black text-blue-600 uppercase tracking-[0.5em] mb-16 italic px-6 leading-relaxed">
+            Ciudades para vivir, no solo para producir
+        </p>
+        <div class="flex flex-col md:flex-row justify-center items-center gap-12 font-black text-xl uppercase tracking-widest text-blue-500">
+            <a href="https://www.instagram.com/la_adc_machala" target="_blank" class="hover:text-pink-500 transition-all hover:scale-110">Instagram</a>
+            <button onclick="lanzarAccion()" class="hover:text-blue-700 transition-all hover:scale-110 underline">Unirse al Movimiento</button>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Inicializar animaciones al bajar la página
+        AOS.init({
+            duration: 800,
+            once: false,
+            mirror: true
+        });
+
+        function lanzarAccion() {
+            confetti({
+                particleCount: 200,
+                spread: 90,
+                origin: { y: 0.6 },
+                colors: ['#3b82f6', '#10b981', '#f43f5e', '#fbbf24']
+            });
+            setTimeout(() => {
+                window.open("https://forms.gle/5YPTQ6Ds8zWDScrq8", "_blank");
+            }, 650);
+        }
+    </script>
+</body>
+</html>
